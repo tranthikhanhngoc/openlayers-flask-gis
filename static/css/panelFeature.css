@@ -1,0 +1,551 @@
+/* Đảm bảo body và html có chiều cao đầy đủ */
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.nav__feature {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border-radius: 20px;
+    background: linear-gradient(312deg, #068b97, #055b63);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.5s;
+    opacity: 0;
+    transform: translateX(100%) translateY(-100%);
+    animation: slideIn 0.5s ease forwards;
+    position: relative;
+    min-height: 60px;
+    padding: 10px;
+}
+
+.nav__feature-elm {
+    width: 100%;
+    text-align: center;
+    background-color: transparent;
+    padding: 15px 0;
+    color: #ffffff;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.nav__feature-elm:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+}
+
+.layer-panel {
+    height: 100%;
+    /* Đảm bảo layer-panel chiếm toàn bộ chiều cao của container cha */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    /* Ngăn flex child từ việc chiếm toàn bộ không gian */
+}
+
+.inputDrawFeature {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(137 148 159 / 57%);
+    width: 40px;
+    height: 250px;
+    align-items: center;
+    justify-content: space-around;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px, rgba(0, 73, 144, 0.5) 5px 10px 15px;
+    transition: all 0.5s ease;
+    position: relative;
+    margin-bottom: 10px;
+    transform-origin: bottom;
+}
+
+.button-container:hover {
+    height: 300px;
+    transform: translateY(-50px);
+}
+
+#addFeature {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+#addFeature:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.button {
+    outline: 0 !important;
+    border: 0 !important;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: all ease-in-out 0.3s;
+    cursor: pointer;
+    position: relative;
+    padding: 5px;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button .tooltip {
+    position: absolute;
+    top: 50%;
+    left: -100%;
+    transform: translateY(-50%);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 5px;
+    opacity: 0;
+    visibility: hidden;
+    font-size: 14px;
+    background-color: rgba(0, 73, 144, 0.9);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    margin-left: 10px;
+}
+
+.button:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+    left: -300%;
+}
+
+.button[data-action="create-point"] .tooltip {
+    content: "Create Point";
+}
+
+.button[data-action="create-line"] .tooltip {
+    content: "Create Line";
+}
+
+.button[data-action="create-polygon"] .tooltip {
+    content: "Create Polygon";
+}
+
+.button[data-action="stroke-color"] .tooltip {
+    content: "Stroke Color";
+}
+
+.button[data-action="fill-color"] .tooltip {
+    content: "Fill Color";
+}
+
+.button[data-action="save"] .tooltip {
+    content: "Save";
+}
+
+.icon {
+    font-size: 20px;
+}
+
+.feature-list {
+    flex: 1 1 auto;
+    /* Cho phép .feature-list co giãn và chiếm không gian còn lại */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    /* Bật cuộn dọc */
+    overflow-x: hidden;
+    /* Ẩn cuộn ngang */
+    padding: 10px;
+    -ms-overflow-style: none;
+    /* Ẩn thanh cuộn trên IE và Edge */
+    scrollbar-width: none;
+    /* Ẩn thanh cuộn trên Firefox */
+}
+
+
+/* Ẩn thanh cuộn trên Chrome, Safari, Edge */
+
+.feature-list::-webkit-scrollbar {
+    display: none;
+    /* Ẩn hoàn toàn thanh cuộn */
+}
+
+.feature-card {
+    transform: translateX(100%) translateY(-100%);
+    animation: slideIn 0.7s ease forwards;
+    background: linear-gradient(135deg, #ffffff, #f0f4f8);
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 73, 144, 0.2);
+    padding: 15px;
+    margin: 10px 0;
+    width: 100%;
+    transition: all 0.3s ease;
+    position: relative;
+    height: 150px;
+    /* Đảm bảo chiều cao cố định để kiểm tra cuộn */
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(0, 73, 144, 0.3);
+    background: linear-gradient(135deg, #f8fafc, #e6eef6);
+}
+
+.feature-card .feature-card-elm {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.feature-card .title-modifytime {
+    font-size: 1.1em;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+}
+
+.feature-card .title-modifytime i {
+    font-size: 0.9em;
+    color: #666;
+    font-style: italic;
+}
+
+.feature-card .feature-colors {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.feature-card .feature-colors label {
+    display: flex;
+    align-items: center;
+    font-size: 0.9em;
+    color: #444;
+}
+
+.feature-card .feature-colors input[type="color"] {
+    width: 100px;
+    height: 20px;
+    border: none;
+    padding: 0;
+    margin-left: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.modify {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.feature-card .delete-btn,
+.feature-card .edit-btn {
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.feature-card .edit-btn {
+    background-color: #b1e6c8;
+}
+
+.feature-card .delete-btn {
+    background-color: #ff4444;
+}
+
+.feature-card .delete-btn:hover {
+    background-color: #cc0000;
+    transform: translateY(-1px);
+}
+
+.feature-card .edit-btn:hover {
+    background-color: #30d779;
+    transform: translateY(-1px);
+}
+
+
+/* Đảm bảo body và html có chiều cao đầy đủ */
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Card hiển thị thông tin vùng */
+
+.feature-card {
+    transform: translateX(100%) translateY(-100%);
+    animation: slideIn 0.7s ease forwards;
+    background: linear-gradient(135deg, #ffffff, #f0f4f8);
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 73, 144, 0.2);
+    padding: 15px;
+    margin: 10px 0;
+    width: 100%;
+    max-width: 400px;
+    /* Giới hạn chiều rộng để phù hợp với giao diện */
+    transition: all 0.3s ease;
+    position: relative;
+    height: auto;
+    /* Tự động điều chỉnh chiều cao dựa trên nội dung */
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(0, 73, 144, 0.3);
+    background: linear-gradient(135deg, #f8fafc, #e6eef6);
+}
+
+
+/* Thành phần tiêu đề và thời gian chỉnh sửa */
+
+.feature-card .title-modifytime {
+    font-size: 1.1em;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.feature-card .title-modifytime i {
+    font-size: 0.9em;
+    color: #666;
+    font-style: italic;
+}
+
+
+/* Thành phần màu sắc */
+
+.feature-card .feature-colors {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.feature-card .feature-colors label {
+    display: flex;
+    align-items: center;
+    font-size: 0.9em;
+    color: #444;
+}
+
+.feature-card .feature-colors input[type="color"] {
+    width: 100px;
+    height: 20px;
+    border: none;
+    padding: 0;
+    margin-left: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+.feature-card .feature-colors input[type="color"]:hover {
+    transform: scale(1.1);
+}
+
+
+/* Nút chỉnh sửa và xóa */
+
+.modify {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.feature-card .delete-btn,
+.feature-card .edit-btn {
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-size: 0.9em;
+}
+
+.feature-card .edit-btn {
+    background-color: #b1e6c8;
+}
+
+.feature-card .delete-btn {
+    background-color: #ff4444;
+}
+
+.feature-card .edit-btn:hover {
+    background-color: #30d779;
+    transform: translateY(-2px);
+}
+
+.feature-card .delete-btn:hover {
+    background-color: #cc0000;
+    transform: translateY(-2px);
+}
+
+
+/* Hiệu ứng xuất hiện */
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+}
+
+
+/* Tùy chỉnh văn bản trong card */
+
+.feature-card .feature-card-elm {
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 0.95em;
+}
+
+.save-edit-btn {
+    background-color: #28a745;
+}
+
+.cancel-edit-btn {
+    background-color: #dc3545;
+}
+
+.layer-form {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* dịch ngược lại 1/2 kích thước */
+    z-index: 2900;
+    /* thêm style đẹp hơn */
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.layer-form {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2900;
+    background: #fff;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    width: 400px;
+    max-width: 90%;
+    font-family: Arial, sans-serif;
+}
+
+.layer-form h3 {
+    margin-top: 0;
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.layer-form div {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.layer-form label {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #444;
+}
+
+.layer-form input,
+.layer-form textarea {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.layer-form textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.layer-form input[type="color"] {
+    padding: 0;
+    height: 35px;
+    width: 100%;
+    cursor: pointer;
+}
+
+.layer-form .save-layer-btn,
+.layer-form .cancel-layer-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    width: 40%;
+}
+
+.layer-form .save-layer-btn {
+    background: #4caf50;
+    color: white;
+    margin-right: 10px;
+}
+
+.layer-form .cancel-layer-btn {
+    background: #f44336;
+    color: white;
+}
+
+.layer-form .save-layer-btn:hover {
+    background: #45a049;
+}
+
+.layer-form .cancel-layer-btn:hover {
+    background: #e53935;
+}
+
+.xn {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+}

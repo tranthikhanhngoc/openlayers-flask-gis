@@ -1,0 +1,331 @@
+/* ==== Font Definitions ==== */
+
+@font-face {
+    font-family: 'Ops';
+    src: url('../libs/font-ggfont/Black_Ops_One/BlackOpsOne-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Pacifico';
+    src: url('../libs/font-ggfont/Pacifico/Pacifico-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Saira Stencil One';
+    src: url('../libs/font-ggfont/Saira_Stencil_One/SairaStencilOne-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../libs/font-ggfont/Montserrat/Montserrat-VariableFont_wght.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Signika';
+    src: url('../libs/font-ggfont/Signika/Signika-VariableFont_GRAD\,wght.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Tektur';
+    src: url('../libs/font-ggfont/Tektur/Tektur-VariableFont_wdth\,wght.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+/* ==== General Styling ==== */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    font-family: 'Signika', sans-serif;
+    color: #2c3e50;
+    height: 100%;
+    width: 100%;
+    /* Ban đầu chiếm toàn màn hình */
+}
+
+#index {
+    width: 100%;
+    /* Ban đầu chiếm toàn màn hình */
+    margin: 0 auto;
+    height: 100vh;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    transition: width 0.3s ease;
+    /* Hiệu ứng mượt khi thay đổi kích thước */
+}
+
+.navbar__header h1 {
+    font-family: 'Tektur';
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.logo-img {
+    width: 50px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.1);
+}
+
+.navbar-auth {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    padding: 15px 20px;
+    align-items: center;
+    /* background: linear-gradient(90deg, #34495e, #2c3e50); */
+    border-radius: 0 0 10px 10px;
+}
+
+
+/* ==== RESPONSIVE DESIGN ==== */
+
+@media (max-width: 900px) {
+    #index {
+        width: 1200px;
+        /* Giới hạn ở 1200px khi nhỏ hơn */
+        min-width: 900px;
+        /* Ngăn co nhỏ hơn 1200px */
+        margin: 0 auto;
+    }
+    #index main {
+        grid-template-columns: minmax(400px, 1fr) 2fr;
+    }
+    #main-sidebar,
+    #main-process {
+        width: 100%;
+        max-width: 100%;
+    }
+    .cardChoiceDrawer {
+        width: 140px;
+        height: 140px;
+        padding: 15px;
+    }
+    .nav__feature {
+        gap: 12px;
+    }
+    .nav__feature-elm {
+        padding: 8px 12px;
+    }
+    .nav__feature-elm i {
+        font-size: 18px;
+    }
+    .nav__feature-elm .label {
+        max-width: 100px;
+    }
+}
+
+RESET & GLOBAL SETTINGS html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background-color: #FFE6E1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    /* Sidebar + Nội dung */
+    grid-template-rows: 100vh;
+    overflow: hidden;
+}
+
+
+/* ==== Main Layout ==== */
+
+#index main {
+    display: grid;
+    grid-template-areas: "main-auth main-auth" "main-sidebar main-process";
+    /* grid-template-columns: minmax(400px, 1fr) 2fr; */
+    grid-template-columns: 1fr 3fr;
+    grid-template-rows: 60px auto;
+    gap: 10px;
+    width: 100%;
+    min-height: calc(100vh - 60px);
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#main-auth {
+    grid-area: main-auth;
+    padding: 15px;
+    color: #ecf0f1;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    max-height: 80px;
+}
+
+#main-sidebar {
+    grid-area: main-sidebar;
+    background-color: transparent;
+    padding: 10px;
+    color: #2c3e50;
+    text-align: left;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgb(24 11 85 / 10%);
+    overflow-y: hidden;
+    overflow-x: hidden;
+    max-height: 100%;
+    position: relative;
+}
+
+#main-process {
+    grid-area: main-process;
+    background-color: rgba(26, 37, 47, 0.7);
+    text-align: left;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(5px);
+    overflow-y: auto;
+    max-height: 100%;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#main-process * {
+    color: black;
+}
+
+
+/* === HỘP NGƯỜI DÙNG ĐĂNG NHẬP === */
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    background-color: #40386d3d;
+    border-radius: 20px;
+    padding: 5px 10px;
+    cursor: pointer;
+    color: #0e0909;
+    transition: transform 0.3s ease;
+    position: relative
+}
+
+.user-info:hover {
+    background-color: #0e0909;
+    color: wheat;
+    transform: scale(1.1);
+    /* Phóng to 1.1 lần (10% lớn hơn) */
+    transition: transform 0.3s ease;
+    /* Hiệu ứng mượt mà khi zoom */
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 8px;
+}
+
+.user-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.username {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.role {
+    font-size: 12px;
+    color: #777;
+}
+
+.dropdown-icon {
+    margin-left: 8px;
+    color: #666;
+}
+
+.logout-btn {
+    margin-left: 10px;
+    color: #d00;
+    font-size: 18px;
+}
+
+
+/* === MENU DROPDOWN === */
+
+.user-dropdown,
+#userDropdown {
+    display: none;
+    position: relative;
+    top: 100%;
+    right: 0;
+    min-width: 180px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    margin: 0 140px;
+}
+
+.user-dropdown ul,
+#userDropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.user-dropdown li,
+#userDropdown li {
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 10px;
+}
+
+.user-dropdown li:hover,
+#userDropdown li:hover {
+    background-color: #f0f0f0;
+}
+
+#userDropdown {
+    display: none;
+    position: absolute;
+    /* Quan trọng! */
+    top: 100px;
+    /* Cách avatar 1 chút */
+    right: 0;
+    min-width: 180px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+}

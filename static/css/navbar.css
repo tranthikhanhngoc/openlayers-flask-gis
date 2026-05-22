@@ -1,0 +1,115 @@
+/* SIDEBAR CONTAINER */
+
+.sidebarLayer {
+    width: 80px;
+    height: calc(100vh - 40px);
+    /* padding top + bottom */
+    padding: 20px 0;
+    background-color: rgba(11, 28, 44, 1);
+    border-radius: 25px;
+    overflow: hidden;
+    transition: width 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+}
+
+
+/* Khi hover mở rộng */
+
+.sidebarLayer:hover {
+    width: 220px;
+}
+
+
+/* LOGO */
+
+.navbar_logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 50px;
+    gap: 10px;
+}
+
+.navbar__logo-text {
+    font-size: 10px;
+    color: white;
+    opacity: 0;
+    display: none;
+    text-align: center;
+    transition: opacity 0.3s ease;
+}
+
+.sidebarLayer:hover .navbar__logo-text {
+    display: block;
+    opacity: 1;
+}
+
+
+/* MENU CONTAINER */
+
+.navbar_menu {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    position: relative;
+}
+
+
+/* MENU ITEM */
+
+.navbar__menu-elm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 12px;
+    margin-left: 15px;
+    border-radius: 12px;
+    z-index: 2;
+    transition: background 0.3s ease;
+    color: #e5e7eb;
+}
+
+
+/* ICON + TEXT mặc định */
+
+.navbar__menu-icon i,
+.navbar__menu-text {
+    /* color: white;
+    font-weight: 400; */
+    transition: color 0.3s ease, font-weight 0.3s ease;
+    /* font-size: 14px; */
+}
+
+
+/* TEXT bị ẩn khi sidebar thu gọn */
+
+.navbar__menu-text {
+    white-space: nowrap;
+    margin-left: 14px;
+    opacity: 0;
+}
+
+.sidebarLayer:hover .navbar__menu-text {
+    opacity: 1;
+}
+
+
+/* HIGHLIGHT DI CHUYỂN */
+
+.navbar_show {
+    position: absolute;
+    left: 16px;
+    width: calc(100% - 16px);
+    height: 100%;
+    top: 0;
+    background: #FFE6E1;
+    border-radius: 20px 0 0 20px;
+    transition: top 0.3s ease, height 0.3s ease;
+    z-index: 1;
+}

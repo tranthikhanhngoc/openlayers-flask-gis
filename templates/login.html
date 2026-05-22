@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="authBody">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+
+    <!-- Font Awesome (local) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='libs/fontawesome/fontawesome-free-6.7.2-web/css/all.min.css') }}">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" crossorigin="anonymous">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+
+</head>
+
+<body>
+    <header>
+        <div class="navbar-auth">
+            <div class="navbar__logo">
+
+                <img src="{{ url_for('static', filename='css/data/logo.jpg') }}" alt="" class="logo-img">
+            </div>
+            <div class="navbar__header">
+                <h1>MEKONG DELTA <br> GEOGRAPHIC INFORMATION SYSTEM</h1>
+            </div>
+        </div>
+
+    </header>
+    <main>
+
+        <div class="form-container">
+            <!-- <div class="navbar__logo" style="width: 200px;">HỆ THỐNG THÔNG TIN ĐỊA LÝ ĐỒNG BẰNG SÔNG CỬU LONG</div> -->
+            <form method="POST" action="{{ url_for('login') }}" autocomplete="off" id="form-1">
+                <!-- Tiêu đề và mô tả -->
+                <h2 class="form-title">Login</h2>
+                <p class="form-desc">Welcome onboard with us!</p>
+
+                <!-- Nhập tên đăng nhập -->
+                <div class="form__group form__group-text">
+                    <input type="text" name="username" id="username" class="form__input" required autocomplete="username" required>
+                    <label for="username" class="form__label">Username</label>
+                    <span class="icon"><i class="fa-solid fa-user"></i></span>
+                </div>
+
+                <!-- Nhập mật khẩu -->
+                <div class="form__group form__group-text">
+                    <input type="password" name="pwd" id="pwd" class="form__input" required autocomplete="new-password">
+                    <label for="pwd" class="form__label">Password</label>
+                    <span class="icon"><i class="fa-solid fa-lock"></i></span>
+                </div>
+
+                <!-- Hiển thị thông báo từ Flask flash() -->
+                {% with messages = get_flashed_messages() %} {% if messages %} {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                </div>
+                {% endfor %} {% endif %} {% endwith %}
+
+
+                <!-- Nút gửi form -->
+                <div class="form__group form__group-btn">
+                    <input type="submit" value="Đăng nhập" class="btn-submit">
+                </div>
+
+                <!-- Liên kết đăng ký / quên mật khẩu -->
+                <div class="form__group form__group-regis">
+                    <p>Bạn chưa có tài khoản?
+                        <a href="{{ url_for('signup') }}">Đăng kí</a>
+                    </p>
+                    <!-- Ô checkbox Ghi nhớ đăng nhập -->
+                    <!-- <div class="form__group form__group-checkbox">
+                        <input type="checkbox" name="remember" id="remember">
+                        <label for="remember">Ghi nhớ đăng nhập</label>
+                    </div> -->
+                </div>
+            </form>
+
+
+        </div>
+    </main>
+
+
+</body>
+
+</html>

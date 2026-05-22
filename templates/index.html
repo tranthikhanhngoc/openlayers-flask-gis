@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+
+
+    <!-- Font Awesome cho icon -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='libs/fontawesome/fontawesome-free-6.7.2-web/css/all.min.css') }}">
+
+    <!-- Bootstrap: hỗ trợ responsive layout -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" crossorigin="anonymous">
+
+    <!-- OpenLayers: bản đồ -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='libs/v10.5.0/ol.css') }}">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- CSS GIAO DIỆN -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/basemap.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/panelLayer.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/panelFeature.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}">
+
+    <style>
+        /* === BẢN ĐỒ CHÍNH === */
+        
+        #js-map {
+            width: 100%;
+            height: 100% !important;
+            border-radius: 20px;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        
+        .dropdown {
+            position: absolute;
+            top: -50px;
+            right: 70px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            width: 250px;
+        }
+        
+        .dropdown-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 300px;
+            position: absolute;
+            top: 0 !important;
+            right: 0 !important;
+            padding: 20px;
+        }
+        
+        .update-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .update-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .update-btn:hover {
+            background: #0056b3;
+        }
+        
+        .dropdown-item {
+            padding: 8px;
+            text-decoration: none;
+            color: #333;
+            display: block;
+        }
+        
+        .dropdown-item:hover {
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+
+<body id="index">
+
+    <header class="navbar">
+        <div class="sidebarLayer">
+            <!-- Logo & tiêu đề -->
+            <div class="navbar_logo">
+                <div class="navbar__logo-img">
+                    <img src="{{ url_for('static', filename='css/data/logo.jpg') }}" alt="" class="logo-img">
+                </div>
+                <div class="navbar__logo-text">
+                    <div class="navbar__header">
+                        <h1>MEKONG DELTA <br> GEOGRAPHIC INFORMATION SYSTEM</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu bên trái -->
+            <div class="navbar_menu">
+                <!-- Mỗi mục là một tab hoặc chức năng -->
+                <div class="navbar__menu-elm" id="showMap">
+                    <div class="navbar__menu-icon"><i class="fa-solid fa-house"></i></div>
+                    <div class="navbar__menu-text">Home</div>
+                </div>
+
+                <div class="navbar__menu-elm" id="showLayer">
+                    <div class="navbar__menu-icon"><i class="fas fa-layer-group"></i></div>
+                    <div class="navbar__menu-text">Vector Layer</div>
+                </div>
+
+                <div class="navbar__menu-elm" id="showFeature">
+                    <div class="navbar__menu-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="navbar__menu-text">Features</div>
+                </div>
+
+                <div class="navbar__menu-elm" id="showUpdate">
+                    <div class="navbar__menu-icon"><i class="fas fa-upload"></i></div>
+                    <div class="navbar__menu-text">Upload</div>
+                </div>
+
+                <!-- <div class="navbar__menu-elm" id="showUpLoadProvinces">
+                    <div class="navbar__menu-icon"><i class="fa-solid fa-plus"></i></div>
+                    <div class="navbar__menu-text">Upload dữ liệu tỉnh</div>
+                </div> -->
+
+                <div class="navbar_show"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="main-auth">
+            <!-- Tìm kiếm -->
+            <div class="navbar_search search-box">
+                <input type="text" id="search" placeholder="Tìm theo tên..." autocomplete="off">
+                <ul id="suggestList" class="suggestion-list"></ul>
+            </div>
+
+            <!-- Thông tin người dùng nếu đã đăng nhập -->
+            <div class="navbar__right user-box">
+                {% if session['loggedin'] %}
+                <div class="user-info" onclick="toggleDropdown()">
+                    <img src="{{ url_for('static', filename='css/data/avatar.jpg') }}" alt="Avatar" class="avatar">
+                    <div class="user-text">
+                        <div class="username">{{ session['username'] }}</div>
+                        <div class="role"></div>
+                    </div>
+                    <i class="fa fa-chevron-down dropdown-icon"></i>
+                </div>
+
+                <!-- Dropdown menu với form cập nhật thông tin -->
+                <div class="dropdown" id="userDropdown" style="display: none;">
+                    <div class="dropdown-menu">
+                        <form action="/update_profile" method="POST" class="update-form">
+                            <div class="form-group">
+                                <label for="fullname">Họ tên:</label>
+                                <input type="text" id="fullname" name="fullname" value="{{ session['fullname'] }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email:</label>
+                                <input type="email" id="email" name="email" value="{{ session.get('email', '') }}">
+                            </div>
+
+                        </form>
+                        <hr>
+
+                    </div>
+                </div>
+
+                <!-- Nút đăng xuất -->
+                <a href="/logout" class="logout-btn btn" title="Đăng xuất">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </a>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Các phần khác sẽ được render sau khi chọn tab -->
+        <section id="main-sidebar"></section>
+        <section id="main-process">
+
+        </section>
+    </main>
+
+    <!-- Thư viện bản đồ -->
+    <script src="{{ url_for('static', filename='libs/v10.5.0/dist/ol.js') }}"></script>
+
+    <!-- Scripts UI & xử lý bản đồ -->
+    <!-- Base Map  -->
+    <script src="{{ url_for('static', filename='js/showHeaderAnimation.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/basemap/initMap.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/basemap/showBaseMap.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/handleResponse.js') }}"></script>
+    <!-- <script src="{{ url_for('static', filename='js/layer/fetchDataProvince.js') }}"></script> -->
+    <script src="{{ url_for('static', filename='js/layer/mapLayer.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/layer/fetchDataUpload.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/layer/popup.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/layer/initLayer.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/layer/layerProvinces/dataprovince.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/layer/layerProvinces/showLayerProvinces.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/feature/drawerFeature.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/feature/showFeature.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/feature/removeFeature.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/upload/createFormUpload.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/processSearch.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/feature/createLayerFromFeatureDraw.js') }}"></script>
+
+    <script>
+        const userInfo = document.querySelector('.user-info');
+        const dropdown = document.getElementById('userDropdown');
+
+        if (userInfo && dropdown) {
+            userInfo.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!userInfo.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

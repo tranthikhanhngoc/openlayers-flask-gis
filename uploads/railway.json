@@ -1,0 +1,1005 @@
+{
+    "type": "FeatureCollection",
+    "features": [{
+            "type": "Feature",
+            "id": "station.0",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [103.96324971, 22.51231919]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 1,
+                "f_code": "HB02",
+                "Name": "Lao Cai"
+            },
+            "bbox": [103.96324971, 22.51231919, 103.96324971, 22.51231919]
+        },
+        {
+            "type": "Feature",
+            "id": "station.1",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [104.18166065, 22.3219675]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 2,
+                "f_code": "HB02",
+                "Name": "Pho Lu"
+            },
+            "bbox": [104.18166065, 22.3219675, 104.18166065, 22.3219675]
+        },
+        {
+            "type": "Feature",
+            "id": "station.2",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [104.87503843, 21.70235079]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 3,
+                "f_code": "HB02",
+                "Name": "Yen Bai"
+            },
+            "bbox": [104.87503843, 21.70235079, 104.87503843, 21.70235079]
+        },
+        {
+            "type": "Feature",
+            "id": "station.3",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.09598367, 21.48167153]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 4,
+                "f_code": "HB02",
+                "Name": "Chi Chu"
+            },
+            "bbox": [105.09598367, 21.48167153, 105.09598367, 21.48167153]
+        },
+        {
+            "type": "Feature",
+            "id": "station.4",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.2861572, 21.3705922]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 5,
+                "f_code": "HB02",
+                "Name": "Tien Kien"
+            },
+            "bbox": [105.2861572, 21.3705922, 105.2861572, 21.3705922]
+        },
+        {
+            "type": "Feature",
+            "id": "station.5",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.42441131, 21.30386883]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 6,
+                "f_code": "HB02",
+                "Name": "Viet Tri"
+            },
+            "bbox": [105.42441131, 21.30386883, 105.42441131, 21.30386883]
+        },
+        {
+            "type": "Feature",
+            "id": "station.6",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.6041565, 21.30805289]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 7,
+                "f_code": "HB02",
+                "Name": "Vinh Yen"
+            },
+            "bbox": [105.6041565, 21.30805289, 105.6041565, 21.30805289]
+        },
+        {
+            "type": "Feature",
+            "id": "station.7",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.71254236, 21.23962589]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 8,
+                "f_code": "HB02",
+                "Name": "Phuc Yen"
+            },
+            "bbox": [105.71254236, 21.23962589, 105.71254236, 21.23962589]
+        },
+        {
+            "type": "Feature",
+            "id": "station.8",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.83939256, 21.02943778]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 9,
+                "f_code": "HB02",
+                "Name": "Ha Noi"
+            },
+            "bbox": [105.83939256, 21.02943778, 105.83939256, 21.02943778]
+        },
+        {
+            "type": "Feature",
+            "id": "station.9",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.16263896, 20.4221306]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 10,
+                "f_code": "HB02",
+                "Name": "Nam Dinh"
+            },
+            "bbox": [106.16263896, 20.4221306, 106.16263896, 20.4221306]
+        },
+        {
+            "type": "Feature",
+            "id": "station.10",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.72297827, 20.86350165]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 11,
+                "f_code": "HB02",
+                "Name": "Hai Phong"
+            },
+            "bbox": [106.72297827, 20.86350165, 106.72297827, 20.86350165]
+        },
+        {
+            "type": "Feature",
+            "id": "station.11",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [107.00113815, 20.97843602]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 12,
+                "f_code": "HB02",
+                "Name": "Ha Long"
+            },
+            "bbox": [107.00113815, 20.97843602, 107.00113815, 20.97843602]
+        },
+        {
+            "type": "Feature",
+            "id": "station.12",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.71465347, 21.97102204]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 13,
+                "f_code": "HB02",
+                "Name": "Dong Dang"
+            },
+            "bbox": [106.71465347, 21.97102204, 106.71465347, 21.97102204]
+        },
+        {
+            "type": "Feature",
+            "id": "station.13",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.27938189, 21.40697193]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 14,
+                "f_code": "HB02",
+                "Name": "Kep"
+            },
+            "bbox": [106.27938189, 21.40697193, 106.27938189, 21.40697193]
+        },
+        {
+            "type": "Feature",
+            "id": "station.14",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.85610174, 21.55432674]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 15,
+                "f_code": "HB02",
+                "Name": "Thai Nguyen"
+            },
+            "bbox": [105.85610174, 21.55432674, 105.85610174, 21.55432674]
+        },
+        {
+            "type": "Feature",
+            "id": "station.15",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.76488858, 19.81120631]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 16,
+                "f_code": "HB02",
+                "Name": "Thanh Hoa"
+            },
+            "bbox": [105.76488858, 19.81120631, 105.76488858, 19.81120631]
+        },
+        {
+            "type": "Feature",
+            "id": "station.16",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.66285724, 18.69879753]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 17,
+                "f_code": "HB02",
+                "Name": "Vinh"
+            },
+            "bbox": [105.66285724, 18.69879753, 105.66285724, 18.69879753]
+        },
+        {
+            "type": "Feature",
+            "id": "station.17",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.70460351, 19.71416334]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 18,
+                "f_code": "HB02",
+                "Name": "Yen Thai"
+            },
+            "bbox": [105.70460351, 19.71416334, 105.70460351, 19.71416334]
+        },
+        {
+            "type": "Feature",
+            "id": "station.18",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.76139823, 19.47564899]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 19,
+                "f_code": "HB02",
+                "Name": "Van Trai"
+            },
+            "bbox": [105.76139823, 19.47564899, 105.76139823, 19.47564899]
+        },
+        {
+            "type": "Feature",
+            "id": "station.19",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.57455579, 18.99160494]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 20,
+                "f_code": "HB02",
+                "Name": "Dien Chau"
+            },
+            "bbox": [105.57455579, 18.99160494, 105.57455579, 18.99160494]
+        },
+        {
+            "type": "Feature",
+            "id": "station.20",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.61257797, 18.35148257]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 21,
+                "f_code": "HB02",
+                "Name": "Thanh Luyen"
+            },
+            "bbox": [105.61257797, 18.35148257, 105.61257797, 18.35148257]
+        },
+        {
+            "type": "Feature",
+            "id": "station.21",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.86890665, 18.02797613]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 22,
+                "f_code": "HB02",
+                "Name": "Tan Ap"
+            },
+            "bbox": [105.86890665, 18.02797613, 105.86890665, 18.02797613]
+        },
+        {
+            "type": "Feature",
+            "id": "station.22",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.00119859, 17.90475074]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 23,
+                "f_code": "HB02",
+                "Name": "Dong Le"
+            },
+            "bbox": [106.00119859, 17.90475074, 106.00119859, 17.90475074]
+        },
+        {
+            "type": "Feature",
+            "id": "station.23",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.45262135, 17.6208593]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 24,
+                "f_code": "HB02",
+                "Name": "Tho Loc"
+            },
+            "bbox": [106.45262135, 17.6208593, 106.45262135, 17.6208593]
+        },
+        {
+            "type": "Feature",
+            "id": "station.24",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.59986351, 17.46589472]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 25,
+                "f_code": "HB02",
+                "Name": "Dong Hoi"
+            },
+            "bbox": [106.59986351, 17.46589472, 106.59986351, 17.46589472]
+        },
+        {
+            "type": "Feature",
+            "id": "station.25",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.97035029, 17.05517756]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 26,
+                "f_code": "HB02",
+                "Name": "Sa Lung"
+            },
+            "bbox": [106.97035029, 17.05517756, 106.97035029, 17.05517756]
+        },
+        {
+            "type": "Feature",
+            "id": "station.26",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [107.10534792, 16.81633021]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 27,
+                "f_code": "HB02",
+                "Name": "Dong Ha"
+            },
+            "bbox": [107.10534792, 16.81633021, 107.10534792, 16.81633021]
+        },
+        {
+            "type": "Feature",
+            "id": "station.27",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [107.5954101, 16.4536428]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 28,
+                "f_code": "HB02",
+                "Name": "Hue"
+            },
+            "bbox": [107.5954101, 16.4536428, 107.5954101, 16.4536428]
+        },
+        {
+            "type": "Feature",
+            "id": "station.28",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [108.20656947, 16.07232129]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 29,
+                "f_code": "HB02",
+                "Name": "Da Nang"
+            },
+            "bbox": [108.20656947, 16.07232129, 108.20656947, 16.07232129]
+        },
+        {
+            "type": "Feature",
+            "id": "station.29",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [108.47173318, 15.56281878]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 30,
+                "f_code": "HB02",
+                "Name": "Tam Ky"
+            },
+            "bbox": [108.47173318, 15.56281878, 108.47173318, 15.56281878]
+        },
+        {
+            "type": "Feature",
+            "id": "station.30",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [108.77758992, 15.12919245]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 31,
+                "f_code": "HB02",
+                "Name": "Quang Ngai"
+            },
+            "bbox": [108.77758992, 15.12919245, 108.77758992, 15.12919245]
+        },
+        {
+            "type": "Feature",
+            "id": "station.31",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.14423533, 13.81102988]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 32,
+                "f_code": "HB02",
+                "Name": "Dieu Tri"
+            },
+            "bbox": [109.14423533, 13.81102988, 109.14423533, 13.81102988]
+        },
+        {
+            "type": "Feature",
+            "id": "station.32",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.22104289, 13.77755831]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 33,
+                "f_code": "HB02",
+                "Name": "Quy Nhon"
+            },
+            "bbox": [109.22104289, 13.77755831, 109.22104289, 13.77755831]
+        },
+        {
+            "type": "Feature",
+            "id": "station.33",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.28896369, 13.10443817]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 34,
+                "f_code": "HB02",
+                "Name": "Tuy Hoa"
+            },
+            "bbox": [109.28896369, 13.10443817, 109.28896369, 13.10443817]
+        },
+        {
+            "type": "Feature",
+            "id": "station.34",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.18130926, 12.24948298]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 35,
+                "f_code": "HB02",
+                "Name": "Nha Trang"
+            },
+            "bbox": [109.18130926, 12.24948298, 109.18130926, 12.24948298]
+        },
+        {
+            "type": "Feature",
+            "id": "station.35",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.14587464, 11.89548241]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 36,
+                "f_code": "HB02",
+                "Name": "Cam Ranh"
+            },
+            "bbox": [109.14587464, 11.89548241, 109.14587464, 11.89548241]
+        },
+        {
+            "type": "Feature",
+            "id": "station.36",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [108.94804904, 11.61503015]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 37,
+                "f_code": "HB02",
+                "Name": "Thap Cham"
+            },
+            "bbox": [108.94804904, 11.61503015, 108.94804904, 11.61503015]
+        },
+        {
+            "type": "Feature",
+            "id": "station.37",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [108.00359473, 10.97328599]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 38,
+                "f_code": "HB02",
+                "Name": "Muong Man"
+            },
+            "bbox": [108.00359473, 10.97328599, 108.00359473, 10.97328599]
+        },
+        {
+            "type": "Feature",
+            "id": "station.38",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [108.09667493, 10.93527148]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 39,
+                "f_code": "HB02",
+                "Name": "Phan Thiet"
+            },
+            "bbox": [108.09667493, 10.93527148, 108.09667493, 10.93527148]
+        },
+        {
+            "type": "Feature",
+            "id": "station.39",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.82525973, 10.9528265]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 40,
+                "f_code": "HB02",
+                "Name": "Bien Hoa"
+            },
+            "bbox": [106.82525973, 10.9528265, 106.82525973, 10.9528265]
+        },
+        {
+            "type": "Feature",
+            "id": "station.40",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.66729684, 10.78536555]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 41,
+                "f_code": "HB02",
+                "Name": "Sai Gon"
+            },
+            "bbox": [106.66729684, 10.78536555, 106.66729684, 10.78536555]
+        },
+        {
+            "type": "Feature",
+            "id": "station.41",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [107.25693627, 10.93504904]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 42,
+                "f_code": "HB02",
+                "Name": "Long Khanh"
+            },
+            "bbox": [107.25693627, 10.93504904, 107.25693627, 10.93504904]
+        },
+        {
+            "type": "Feature",
+            "id": "station.42",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.83972529, 20.97295593]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 43,
+                "f_code": "HB02",
+                "Name": "Giap Bat"
+            },
+            "bbox": [105.83972529, 20.97295593, 105.83972529, 20.97295593]
+        },
+        {
+            "type": "Feature",
+            "id": "station.43",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.90930047, 20.73595137]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 44,
+                "f_code": "HB02",
+                "Name": "Phu Xuyen"
+            },
+            "bbox": [105.90930047, 20.73595137, 105.90930047, 20.73595137]
+        },
+        {
+            "type": "Feature",
+            "id": "station.44",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.91433429, 20.64402121]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 45,
+                "f_code": "HB02",
+                "Name": "Dong Van"
+            },
+            "bbox": [105.91433429, 20.64402121, 105.91433429, 20.64402121]
+        },
+        {
+            "type": "Feature",
+            "id": "station.45",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.98035065, 20.25722875]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 46,
+                "f_code": "HB02",
+                "Name": "Ninh Binh"
+            },
+            "bbox": [105.98035065, 20.25722875, 105.98035065, 20.25722875]
+        },
+        {
+            "type": "Feature",
+            "id": "station.46",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.62182473, 19.15760879]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 47,
+                "f_code": "HB02",
+                "Name": "Cau Giat"
+            },
+            "bbox": [105.62182473, 19.15760879, 105.62182473, 19.15760879]
+        },
+        {
+            "type": "Feature",
+            "id": "station.47",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.64620432, 18.78434168]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 48,
+                "f_code": "HB02",
+                "Name": "Quan Hanh"
+            },
+            "bbox": [105.64620432, 18.78434168, 105.64620432, 18.78434168]
+        },
+        {
+            "type": "Feature",
+            "id": "station.48",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.58632232, 18.53277775]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 49,
+                "f_code": "HB02",
+                "Name": "Yen Trung"
+            },
+            "bbox": [105.58632232, 18.53277775, 105.58632232, 18.53277775]
+        },
+        {
+            "type": "Feature",
+            "id": "station.49",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [105.69838789, 18.19521741]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 50,
+                "f_code": "HB02",
+                "Name": "Huong Pho"
+            },
+            "bbox": [105.69838789, 18.19521741, 105.69838789, 18.19521741]
+        },
+        {
+            "type": "Feature",
+            "id": "station.50",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [107.38131565, 16.57481705]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 51,
+                "f_code": "HB02",
+                "Name": "Pho Trach"
+            },
+            "bbox": [107.38131565, 16.57481705, 107.38131565, 16.57481705]
+        },
+        {
+            "type": "Feature",
+            "id": "station.51",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [108.08515597, 16.21629197]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 52,
+                "f_code": "HB02",
+                "Name": "Lang Co"
+            },
+            "bbox": [108.08515597, 16.21629197, 108.08515597, 16.21629197]
+        },
+        {
+            "type": "Feature",
+            "id": "station.52",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [107.851857, 16.28119348]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 53,
+                "f_code": "HB02",
+                "Name": "Cau Hai"
+            },
+            "bbox": [107.851857, 16.28119348, 107.851857, 16.28119348]
+        },
+        {
+            "type": "Feature",
+            "id": "station.53",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [108.64678631, 15.42943183]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 54,
+                "f_code": "HB02",
+                "Name": "Nui Thanh"
+            },
+            "bbox": [108.64678631, 15.42943183, 108.64678631, 15.42943183]
+        },
+        {
+            "type": "Feature",
+            "id": "station.54",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [108.94972857, 14.80665201]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 55,
+                "f_code": "HB02",
+                "Name": "Duc Pho"
+            },
+            "bbox": [108.94972857, 14.80665201, 108.94972857, 14.80665201]
+        },
+        {
+            "type": "Feature",
+            "id": "station.55",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.03949311, 14.54414473]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 56,
+                "f_code": "HB02",
+                "Name": "Tam Quan"
+            },
+            "bbox": [109.03949311, 14.54414473, 109.03949311, 14.54414473]
+        },
+        {
+            "type": "Feature",
+            "id": "station.56",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.02093312, 14.4376832]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 57,
+                "f_code": "HB02",
+                "Name": "Bong Son"
+            },
+            "bbox": [109.02093312, 14.4376832, 109.02093312, 14.4376832]
+        },
+        {
+            "type": "Feature",
+            "id": "station.57",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.03777744, 14.18146168]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 58,
+                "f_code": "HB02",
+                "Name": "Phu My"
+            },
+            "bbox": [109.03777744, 14.18146168, 109.03777744, 14.18146168]
+        },
+        {
+            "type": "Feature",
+            "id": "station.58",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.05235214, 14.00644657]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 59,
+                "f_code": "HB02",
+                "Name": "Phu Cat"
+            },
+            "bbox": [109.05235214, 14.00644657, 109.05235214, 14.00644657]
+        },
+        {
+            "type": "Feature",
+            "id": "station.59",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.10605013, 13.37568622]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 60,
+                "f_code": "HB02",
+                "Name": "La Hai"
+            },
+            "bbox": [109.10605013, 13.37568622, 109.10605013, 13.37568622]
+        },
+        {
+            "type": "Feature",
+            "id": "station.60",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [108.99303168, 13.61219398]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 61,
+                "f_code": "HB02",
+                "Name": "Van Canh"
+            },
+            "bbox": [108.99303168, 13.61219398, 108.99303168, 13.61219398]
+        },
+        {
+            "type": "Feature",
+            "id": "station.61",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.21756935, 13.30591931]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 62,
+                "f_code": "HB02",
+                "Name": "Chi Thanh"
+            },
+            "bbox": [109.21756935, 13.30591931, 109.21756935, 13.30591931]
+        },
+        {
+            "type": "Feature",
+            "id": "station.62",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [109.21810878, 12.69704471]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 63,
+                "f_code": "HB02",
+                "Name": "Gia"
+            },
+            "bbox": [109.21810878, 12.69704471, 109.21810878, 12.69704471]
+        },
+        {
+            "type": "Feature",
+            "id": "station.63",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.99955793, 10.94594355]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 64,
+                "f_code": "HB02",
+                "Name": "Trang Bom"
+            },
+            "bbox": [106.99955793, 10.94594355, 106.99955793, 10.94594355]
+        },
+        {
+            "type": "Feature",
+            "id": "station.64",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [108.13573397, 11.07743381]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 65,
+                "f_code": "HB02",
+                "Name": "Ma Lam"
+            },
+            "bbox": [108.13573397, 11.07743381, 108.13573397, 11.07743381]
+        },
+        {
+            "type": "Feature",
+            "id": "station.65",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [106.76157983, 21.81330717]
+            },
+            "geometry_name": "the_geom",
+            "properties": {
+                "OBJECTID": 66,
+                "f_code": "HB02",
+                "Name": "Lang Son"
+            },
+            "bbox": [106.76157983, 21.81330717, 106.76157983, 21.81330717]
+        }
+    ],
+    "totalFeatures": 66,
+    "numberMatched": 66,
+    "numberReturned": 66,
+    "timeStamp": "2025-07-13T16:57:56.357Z",
+    "crs": {
+        "type": "name",
+        "properties": {
+            "name": "urn:ogc:def:crs:EPSG::4326"
+        }
+    },
+    "bbox": [103.96324971, 10.78536555, 109.28896369, 22.51231919]
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="authBody">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up Page</title>
+
+    <!-- Font Awesome (local) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='libs/fontawesome/fontawesome-free-6.7.2-web/css/all.min.css') }}">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" crossorigin="anonymous">
+
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+
+</head>
+
+<body>
+    <header>
+        <div class="navbar-auth">
+            <div class="navbar__logo">
+                <img src="{{ url_for('static', filename='css/data/logo.jpg') }}" alt="" class="logo-img">
+            </div>
+            <div class="navbar__header">
+                <h1>MEKONG DELTA <br> GEOGRAPHIC INFORMATION SYSTEM</h1>
+            </div>
+        </div>
+
+    </header>
+    <main>
+
+        <div class="form-container">
+            <form method="POST" action="{{ url_for('signup') }}" autocomplete="off" id="form-1">
+                <h2 class="form-title">Signup</h2>
+                <p class="form-desc">Welcome onboard with us!</p>
+                <div class="form__group form__group-text">
+                    <input type="email" name="email" id="email" class="form__input" required>
+                    <label for="email" class="form__label">Email của bạn</label>
+                    <span class="icon"><i class="fa-solid fa-user"></i></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form__group form__group-text col-md-6">
+                        <input type="text" name="fullname" id="fullname" class="form__input" required>
+                        <label for="fullname" class="form__label">Họ và tên</label>
+                        <span class="icon"><i class="fa-solid fa-user"></i></span>
+                    </div>
+
+                    <div class="form__group form__group-text col-md-6">
+                        <input type="text" name="username" id="username" class="form__input" required>
+                        <label for="username" class="form__label">Tên đăng nhập</label>
+                        <span class="icon"><i class="fa-solid fa-user"></i></span>
+                    </div>
+                </div>
+
+
+                <div class="form__group form__group-text">
+                    <input type="password" name="pwd" id="pwd" class="form__input" required>
+                    <label for="pwd" class="form__label">Mật khẩu</label>
+                    <span class="icon"><i class="fa-solid fa-lock"></i></span>
+                </div>
+
+                <div class="form__group form__group-text">
+                    <input type="password" name="repwd" id="repwd" class="form__input" required>
+                    <label for="repwd" class="form__label">Nhập lại mật khẩu</label>
+                    <span class="icon"><i class="fa-solid fa-lock"></i></span>
+                </div>
+                {% with messages = get_flashed_messages() %} {% if messages %} {% for message in messages %}
+                <div class="alert alert-succes alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">x</span>
+                    </button>
+                </div>
+                {% endfor %} {% endif %} {% endwith %}
+
+                <div class="form-row">
+                    <div class="col-md-6 back">
+                        <a href="{{ url_for('login') }}" class="btn-block"><i class="fa-solid fa-arrow-left"></i>  Logging</a>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="submit" value="Đăng kí" class="btn-submit btn btn-primary btn-block">
+                    </div>
+                </div>
+
+            </form>
+
+            <!-- <div class="navbar__logo" style="width: 200px;">HỆ THỐNG THÔNG TIN ĐỊA LÝ ĐỒNG BẰNG SÔNG CỬU LONG</div> -->
+        </div>
+    </main>
+
+
+</body>
+
+</html>

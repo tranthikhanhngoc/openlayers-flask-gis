@@ -1,0 +1,861 @@
+/* Reset mặc định để đảm bảo tính nhất quán trên các trình duyệt */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Thiết lập nền cho body */
+
+body {
+    background-color: #FFE6E1;
+    /* Màu nền hồng nhạt */
+}
+
+
+/* Container chính cho danh sách layer */
+
+.panelLayerUtils,
+.panelLayerProvinces,
+.list-layer {
+    width: 100%;
+    height: calc(100% - 40px);
+}
+
+.list-layer {
+    width: 100%;
+    max-height: calc(100vh - 100px);
+    /* Giới hạn chiều cao, trừ đi chiều cao của nav */
+    position: relative;
+    overflow: hidden;
+    /* Đảm bảo không có cuộn ngoài ý muốn */
+}
+
+.panelLayerUtils,
+.panelLayerProvinces {
+    width: 100%;
+    height: 100%;
+    /* Đảm bảo panel không vượt quá chiều cao của .list-layer */
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    /* Cho phép cuộn dọc khi cần */
+    scrollbar-width: none;
+    /* Ẩn thanh cuộn trên Firefox */
+    -ms-overflow-style: none;
+    /* Ẩn thanh cuộn trên Edge */
+    padding: 20px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #efe3e35d;
+}
+
+.panelLayerUtils::-webkit-scrollbar,
+.panelLayerProvinces::-webkit-scrollbar {
+    display: none;
+    /* Ẩn thanh cuộn trên Chrome/Safari */
+}
+
+.panelListLayer::-webkit-scrollbar {
+    display: none;
+    /* Ẩn thanh cuộn trên Chrome/Safari */
+}
+
+
+/* Keyframes cho hiệu ứng cuộn ngang */
+
+@keyframes scrollLeftRight {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-50%);
+    }
+    75% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+/* Container cho danh sách layer ngang */
+
+#panelLayer {
+    width: auto;
+    display: flex;
+    white-space: nowrap;
+    gap: 12px;
+    padding: 12px;
+    /* animation: scrollLeftRight calc(var(--duration, 25s)) infinite ease-in-out; */
+    overflow-x: hidden;
+}
+
+#panelLayer:hover {
+    animation-play-state: paused;
+    width: 100%;
+    overflow-x: auto;
+    cursor: grab;
+    scroll-behavior: smooth;
+}
+
+#panelLayer::-webkit-scrollbar {
+    display: none;
+    /* Ẩn thanh cuộn */
+}
+
+
+/* Card hiển thị thông tin vùng */
+
+.card {
+    background-color: #ffffff;
+    color: #333;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    border-radius: 20px;
+    min-width: 330px;
+    flex: 0 0 auto;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: cardExpand 0.4s ease-out;
+}
+
+.card:hover {
+    transform: translateX(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Keyframes cho hiệu ứng xuất hiện của card */
+
+@keyframes cardExpand {
+    0% {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.9);
+        max-height: 0;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        max-height: 1000px;
+    }
+}
+
+
+/* Văn bản phụ */
+
+.text-muted {
+    text-align: start;
+    font-size: 50%;
+}
+
+
+/* Thành phần đặc trưng trong card */
+
+.feature-card-elm {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: start;
+    flex-wrap: nowrap;
+    font-size: 60%;
+}
+
+.feature-card-elm input[type="color"] {
+    width: 100px;
+    cursor: pointer;
+}
+
+.opacity-range {
+    width: 100px;
+    height: 3px;
+}
+
+
+/* Công tắc bật/tắt */
+
+.switch {
+    --button-width: 2.5em;
+    --button-height: 1.3em;
+    --toggle-diameter: 1em;
+    --button-toggle-offset: calc((var(--button-height) - var(--toggle-diameter)) / 2);
+    --toggle-shadow-offset: 6px;
+    --toggle-wider: 1.8em;
+    --color-grey: #cccccc;
+    --color-green: #4296f4;
+}
+
+.slider {
+    display: inline-block;
+    width: var(--button-width);
+    height: var(--button-height);
+    background-color: var(--color-grey);
+    border-radius: calc(var(--button-height) / 2);
+    position: relative;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.slider::after {
+    content: "";
+    display: inline-block;
+    width: var(--toggle-diameter);
+    height: var(--toggle-diameter);
+    background-color: #fff;
+    border-radius: calc(var(--toggle-diameter) / 2);
+    position: absolute;
+    top: var(--button-toggle-offset);
+    left: var(--button-toggle-offset);
+    box-shadow: var(--toggle-shadow-offset) 0 calc(var(--toggle-shadow-offset) * 4) rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
+}
+
+.switch input[type="checkbox"]:checked+.slider {
+    background-color: var(--color-green);
+}
+
+.switch input[type="checkbox"]:checked+.slider::after {
+    transform: translateX(calc(var(--button-width) - var(--toggle-diameter) - var(--button-toggle-offset)));
+    box-shadow: calc(var(--toggle-shadow-offset) * -1) 0 calc(var(--toggle-shadow-offset) * 4) rgba(0, 0, 0, 0.1);
+}
+
+.switch input[type="checkbox"] {
+    display: none;
+}
+
+.switch input[type="checkbox"]:active+.slider::after {
+    width: var(--toggle-wider);
+}
+
+.switch input[type="checkbox"]:checked:active+.slider::after {
+    transform: translateX(calc(var(--button-width) - var(--toggle-wider) - var(--button-toggle-offset)));
+}
+
+
+/* Header của card */
+
+.card-header-layer {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: transparent;
+    font-family: 'Saira Stencil One', sans-serif;
+    color: rgba(12, 14, 50, 0.493);
+}
+
+
+/* Keyframes cho hiệu ứng xuất hiện của huyện */
+
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* Container cho các nút điều khiển */
+
+.choice-btn {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.choice-btn:hover {
+    opacity: 1;
+}
+
+.choice {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+
+/* Nút ghim và xóa */
+
+.pin-btn,
+.delete-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #555;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+.pin-btn:hover {
+    color: #007bff;
+}
+
+.delete-btn:hover {
+    color: #dc3545;
+}
+
+
+/* Nút xóa trong card */
+
+.btn-delete {
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background-color: rgb(250, 118, 118);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-delete:hover {
+    background-color: red;
+}
+
+.svgIcon {
+    width: 12px;
+    height: 12px;
+    fill: white;
+}
+
+.bin-top {
+    transform-origin: bottom right;
+    transition: transform 0.5s ease;
+}
+
+.btn-delete:hover .bin-top {
+    transform: rotate(160deg);
+}
+
+
+/* Nút chỉnh sửa */
+
+.btn-edit {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 20px;
+    border: none;
+    padding: 0;
+    background-color: rgb(168, 38, 255);
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.btn-edit:hover {
+    width: 100px;
+    justify-content: flex-start;
+    padding: 0 20px;
+}
+
+.btn-edit .text {
+    opacity: 0;
+    margin-right: 10px;
+    transition: opacity 0.3s ease;
+}
+
+.btn-edit:hover .text {
+    opacity: 1;
+}
+
+.btn-edit .svg {
+    width: 13px;
+    fill: white;
+    transition: all 0.3s ease;
+    position: absolute;
+    right: 12px;
+}
+
+.btn-edit:hover .svg {
+    margin-left: 10px;
+}
+
+.btn-edit:active {
+    transform: translate(3px, 3px);
+    box-shadow: 5px 5px 0px rgb(140, 32, 212);
+    outline: none;
+}
+
+.btn-delete:active {
+    transform: translate(3px, 0);
+    box-shadow: 5px 5px 0px rgba(250, 118, 118, 0.5);
+    outline: none;
+}
+
+.panelLayer .card-other .feature-colors div {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.panelLayer .card-other .feature-colors div label {
+    width: 100px;
+}
+
+.panelLayer .card-other .feature-colors div input {
+    flex: 1;
+}
+
+.card-other::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 14px;
+    height: 14px;
+    background-color: transparent;
+    border-radius: 50%;
+}
+
+
+/* Keyframes cho hiệu ứng xuất hiện từ trái */
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* Form chỉnh sửa */
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    z-index: 1001;
+    position: absolute;
+    bottom: 40px;
+    left: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.4s ease-out forwards;
+}
+
+
+/* Keyframes cho hiệu ứng xuất hiện của form */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Form chỉnh sửa */
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    /* Điều chỉnh độ rộng ở đây */
+    gap: 12px;
+    /* align-items: center;
+    flex-wrap: wrap; */
+    padding: 15px 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    z-index: 1001;
+    /* position: absolute;
+    bottom: 40px;
+    left: 30px;
+    right: 30px; */
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.4s ease-out forwards;
+}
+
+
+/* Keyframes cho hiệu ứng xuất hiện của form */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Các phần tử con trong .edit-form */
+
+.edit-form div {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+}
+
+.edit-form label {
+    font-size: 15px;
+    font-weight: 500;
+    color: #2c3e50;
+    width: 150px;
+    text-align: right;
+}
+
+.edit-form input[type="text"],
+.edit-form input[type="color"],
+.edit-form input[type="range"] {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 6px 8px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    flex: 1;
+    background: #fff;
+}
+
+.edit-form input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.4);
+}
+
+.edit-form button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s, transform 0.2s ease, box-shadow 0.3s;
+    width: 200px;
+    margin: 0 5px;
+}
+
+.edit-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.edit-form button[id^="save-edit"] {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.edit-form button[id^="save-edit"]:hover {
+    background-color: #218838;
+}
+
+.edit-form button[id^="cancel-edit"] {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.edit-form button[id^="cancel-edit"]:hover {
+    background-color: #c82333;
+}
+
+.title-layerlistfree {
+    font-family: 'Saira Stencil One';
+    color: #2c3e50;
+    font-size: 1rem;
+    padding: 10px 20px;
+    background-color: #efe3e35d;
+    border-radius: 20px 50px 0px 0px;
+    transition: background-color 0.3s ease;
+    /* Hiệu ứng khi hover */
+}
+
+.title-layerlist {
+    font-family: 'Saira Stencil One';
+    color: #2c3e50;
+    font-size: 1rem;
+    padding: 10px 20px;
+    background-color: #efe3e35d;
+    border-radius: 50px 20px 0px 0px;
+    transition: background-color 0.3s ease;
+    /* Hiệu ứng khi hover */
+}
+
+.title-layerlistfree:hover,
+.title-layerlist:hover {
+    font-size: 1.005rem;
+}
+
+.group-nav-layer {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    cursor: pointer;
+    height: 40px;
+}
+
+.title-layerlistfree,
+.title-layerlist {
+    width: 50%;
+}
+
+
+/* Đảm bảo bản đồ không bị che khuất */
+
+#jsMap {
+    position: relative;
+}
+
+
+/* Container chính cho form */
+
+#main-process {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.active-list {
+    display: flex;
+    background-color: #bfabab5d;
+}
+
+
+/* Tao popup luon show khi click vao district */
+
+.popup_district {
+    position: absolute;
+    bottom: 50px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    background-color: black;
+    color: white;
+    z-index: 100;
+    border-radius: 20px;
+}
+
+#popup {
+    color: white;
+}
+
+#popup li {
+    color: white;
+}
+
+#clear-layer div {
+    z-index: 2000;
+    background-color: white;
+    color: black;
+    margin: 10px;
+    padding: 5px;
+    border-radius: 10px;
+    width: 30px;
+    text-align: center;
+}
+
+#clear-layer {
+    display: flex;
+    flex-direction: row;
+    position: fixed;
+    bottom: 0;
+    left: 10;
+}
+
+#clear-layer div:hover {
+    transform: scale(1.2);
+}
+
+#show-features-new div {
+    z-index: 2000;
+    background-color: white;
+    color: black;
+    margin: 10px;
+    padding: 5px;
+    border-radius: 10px;
+    width: 30px;
+    text-align: center;
+}
+
+#show-features-new {
+    display: flex;
+    flex-direction: row;
+    position: fixed;
+    top: 40px;
+    right: 0;
+}
+
+#show-features-new div:hover {
+    transform: scale(1.2);
+}
+
+
+/* Khung dropdown */
+
+#dropdownLayerModify {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 2010;
+    display: block;
+    max-height: 300px;
+    max-width: 350px;
+    /* Cuộn dọc */
+    overflow-y: auto;
+    /* Hiệu ứng đổ bóng */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: start;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+}
+
+
+/* Mỗi layer */
+
+#dropdownLayerModify .layer-item {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    transition: background 0.2s;
+}
+
+#dropdownLayerModify .layer-item:hover {
+    background: #f0f7ff;
+}
+
+
+/* Tiêu đề layer */
+
+#dropdownLayerModify .feature-item-card h1 {
+    font-size: 16px;
+    margin: 2px 0;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+
+/* Nút xem danh sách feature */
+
+#dropdownLayerModify .show-feature-list {
+    cursor: pointer;
+    color: #007bff;
+    margin-top: 6px;
+    font-weight: 500;
+    display: inline-block;
+    transition: color 0.2s;
+}
+
+#dropdownLayerModify .show-feature-list:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+
+/* Danh sách feature */
+
+#dropdownLayerModify .feature-list {
+    margin-top: 8px;
+    padding-left: 5px;
+    border-left: 2px solid #e0e0e0;
+}
+
+
+/* Mỗi feature */
+
+#dropdownLayerModify .feature-item-card {
+    padding: 6px 8px;
+    margin: 4px 0;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    transition: background 0.2s;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+}
+
+#dropdownLayerModify .feature-item-card:hover {
+    background: #f1f9ff;
+}
+
+.delete-feature-btn {
+    width: 30px;
+    color: red !important;
+}
+
+.feature-info {
+    flex: 1;
+}
+
+
+/* Thanh cuộn nhỏ gọn (Chrome, Edge, Safari) */
+
+#dropdownLayerModify::-webkit-scrollbar {
+    width: 6px;
+}
+
+#dropdownLayerModify::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#dropdownLayerModify::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 10px;
+}
+
+#dropdownLayerModify::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+
+/* Thanh cuộn nhỏ gọn (Firefox) */
+
+#dropdownLayerModify {
+    scrollbar-width: thin;
+    scrollbar-color: #bbb #f1f1f1;
+}
